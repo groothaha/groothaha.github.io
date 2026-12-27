@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jiho Yun</title>
+<meta name="description" content="Tests of trading ideas, with code and results, and research on language models.">
+<meta property="og:title" content="Jiho Yun">
+<meta property="og:description" content="Tests of trading ideas, with code and results, and research on language models.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="main.css">
+<link rel="stylesheet" href="custom.css">
+<script>
+  const saved = localStorage.getItem("theme");
+  const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  if (dark) document.documentElement.dataset.theme = "dark";
+</script>
+</head>
+<body>
+
+<div class="masthead"><div class="masthead__inner-wrap"><div class="masthead__menu">
+  <nav id="site-nav" class="greedy-nav" aria-label="Main">
+    <ul class="visible-links">
+      <li class="masthead__menu-item masthead__menu-item--lg persist"><a href="./">Jiho Yun</a></li>
+      <li class="masthead__menu-item"><a href="#trading">Trading tests</a></li>
+      <li class="masthead__menu-item"><a href="#research">Research</a></li>
+      <li class="masthead__menu-item"><a href="#software">Software</a></li>
+      <li id="theme-toggle" class="masthead__menu-item persist"><button type="button" aria-label="Switch between light and dark"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm0 2v10A5 5 0 0 1 8 3z"/></svg></button></li>
+    </ul>
+  </nav>
+</div></div></div>
+
+<div id="main" role="main">
+  <div class="sidebar sticky">
+    <div class="author__avatar"><img src="photo.jpg" class="author__avatar" alt="Jiho Yun" width="531" height="531"></div>
+    <div class="author__content"><h2 class="author__name">Jiho Yun</h2></div>
+    <div class="author__urls-wrapper">
+      <ul class="author__urls social-icons">
+        <li><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a6 6 0 0 0-6 6c0 4.2 6 10 6 10s6-5.8 6-10a6 6 0 0 0-6-6zm0 8.3A2.3 2.3 0 1 1 8 3.7a2.3 2.3 0 0 1 0 4.6z"/></svg>Singapore</li>
+        <li><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 1 5v1.500h14V5zM2.500 8v4h2V8zm4.500 0v4h2V8zm4.500 0v4h2V8zM1 13.500V15h14v-1.500z"/></svg>ACS (International)</li>
+        <li><a href="mailto:groothaha2@gmail.com"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h14L8 8.500zM1 4.800V13h14V4.800l-7 5.500z"/></svg>Email</a></li>
+        <li><a href="https://github.com/groothaha"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3 0 8l5 5 1.4-1.4L2.8 8l3.6-3.6zM11 3 9.600 4.400 13.200 8l-3.600 3.600L11 13l5-5z"/></svg>GitHub</a></li>
+        <li><a href="https://x.com/jihoyun_dev"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.6.75h2.45L9.7 6.87 16 15.25h-4.940L7.2 10.180l-4.430 5.070H.32l5.730-6.550L0 .75h5.060l3.500 4.630zm-.86 13.030h1.360L4.320 2.150H2.870z"/></svg>X</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <article class="page"><div class="page__inner-wrap">
+    <header><h1 class="page__title">Bio</h1></header>
+    <section class="page__content">
+      <p>I test trading ideas and publish what happens, including when they fail. For each one I look for the usual ways a backtest can mislead: costs, luck, information that was not known at the time, and trades that could not have been made. I also do research on language models, mostly on how they pass information to each other and how to detect it.</p>
+
+      <h2 id="education">EDUCATION</h2>
+      <ul>
+        <li><b>ACS (International), Singapore</b>, Pre-IB, leading to the IB Diploma <span class="date">(January 2027 ~ )</span></li>
+      </ul>
+
+      <h2 id="awards">AWARDS</h2>
+      <ul>
+        <li><b>Quantitative Research Innovation Award</b> (sponsored by Citadel), International Quantitative Investing Challenge 2026</li>
+      </ul>
+
+      <h2 id="trading">TRADING TESTS</h2>
+      <p>Six ideas with code and saved results, all in <a href="https://github.com/groothaha/trading-tests">trading-tests</a>. None of them is ready to trade.</p>
+      <div class="work">
+        {{deribit}}
+        <div><h3><a href="https://github.com/groothaha/trading-tests/tree/main/strategies/deribit_mm">Deribit option market making</a></h3>
+        <p>A model could tell bad fills from good ones on days it had not seen (AUC 0.80). The fills it kept still lost money, because fees were larger than the edge.</p></div>
+      </div>
+      <div class="work">
+        {{shadow}}
+        <div><h3><a href="https://github.com/groothaha/trading-tests/tree/main/strategies/shadow_execution">Shadow execution</a></h3>
+        <p>Resting orders saved 1.35 bp against aggressive ones on Hyperliquid. Copying other traders' orders was no better than resting at random times.</p></div>
+      </div>
+      <div class="work">
+        {{unlocks}}
+        <div><h3><a href="https://github.com/groothaha/trading-tests/tree/main/strategies/token_unlocks">Token unlock short</a></h3>
+        <p>It looked strong until I used unlock schedules as they were visible at the time.</p></div>
+      </div>
+      <div class="work">
+        {{limit_up}}
+        <div><h3><a href="https://github.com/groothaha/trading-tests/tree/main/strategies/limit_up_short">Limit-up short, Korea</a></h3>
+        <p>It passed the statistical checks, but one broker's lending list covered only 9% of the trades.</p></div>
+      </div>
+      <div class="work">
+        {{straddles}}
+        <div><h3><a href="https://github.com/groothaha/trading-tests/tree/main/strategies/option_straddles">Option straddles</a></h3>
+        <p>Sharpe ratio of 0.97 at the middle price and −5.64 at real quotes.</p></div>
+      </div>
+      <div class="work">
+        {{overnight}}
+        <div><h3><a href="https://github.com/groothaha/trading-tests/tree/main/strategies/overnight_nasdaq">Overnight Nasdaq</a></h3>
+        <p>After correcting for the 67 versions I had tried, it passes at a cost of 1 bp per night and fails at 2 bp.</p></div>
+      </div>
+
+      <h2 id="projects">OTHER QUANT PROJECTS</h2>
+      <ul>
+        <li><a href="https://github.com/groothaha/iqic-2026"><b>IQIC 2026</b></a>: a low-volatility equity strategy for the International Quantitative Investing Challenge, with eight pre-registered tests. By my own estimate the account fell 8.9% over the contest, against 8.3% for SPY. <span class="date">(2026)</span></li>
+        <li><a href="https://github.com/groothaha/backtest-checks"><b>backtest-checks</b></a>: the tool behind the trading tests. It takes only a table of returns and checks for luck, costs, a few lucky days and the number of versions tried. <span class="date">(2026)</span></li>
+        <li><a href="https://github.com/holdoutgroot-tech/holdout-ledger"><b>Holdout ledger</b></a>: a paper-trading record where each position is hashed before the trade and the hashes are anchored to Bitcoin, so results cannot be changed later. <span class="date">(2026 ~ )</span></li>
+      </ul>
+
+      <h2 id="research">AI RESEARCH</h2>
+      <div class="work">
+        {{wire}}
+        <div><h3><a href="https://github.com/groothaha/vector-channel-countermeasures/blob/main/sprint/paper/submission.pdf">Cutting the Wire</a></h3>
+        <p>Two language models can learn to communicate in vectors that a text monitor cannot read. Replacing each vector with its nearest token embedding removed all 49 trained channels. Apart Research AI Collusion Research Sprint, 2026. <a href="https://github.com/groothaha/vector-channel-countermeasures">Code</a></p></div>
+      </div>
+
+      <h2 id="software">SOFTWARE</h2>
+      <div class="work">
+        <img class="fig" src="img/ctxgraph.png" width="800" height="511" alt="CtxGraph window with four conversations joined by arrows" loading="lazy">
+        <div><h3><a href="https://github.com/groothaha/ctx-graph">CtxGraph</a></h3>
+        <p>An open-source Mac app that connects Claude Code conversations, so what is decided in one reaches the others. Installs with Homebrew.</p></div>
+      </div>
+
+      <h2 id="contact">For more info</h2>
+      <p>If you think one of these tests is wrong, I would like to know. Open an issue in its repository or write to <a href="mailto:groothaha2@gmail.com">groothaha2@gmail.com</a>.</p>
+    </section>
+  </div></article>
+</div>
+
+<div class="page__footer"><footer>
+  <div class="page__footer-copyright">© 2026 Jiho Yun. Styled with <a href="https://github.com/academicpages/academicpages.github.io">AcademicPages</a>, a fork of <a href="https://mademistakes.com/work/minimal-mistakes-jekyll-theme/">Minimal Mistakes</a>.</div>
+</footer></div>
+
+<script>
+  document.querySelector("#theme-toggle button").addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    if (next === "dark") document.documentElement.dataset.theme = "dark";
+    else delete document.documentElement.dataset.theme;
+    localStorage.setItem("theme", next);
+  });
+</script>
+</body>
+</html>

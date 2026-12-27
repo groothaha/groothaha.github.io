@@ -1,0 +1,45 @@
+/* Small additions to the AcademicPages stylesheet (main.css). */
+.icon { width: 1em; height: 1em; margin-right: .6em; vertical-align: -.12em; fill: currentColor; }
+.author__urls-wrapper .author__urls { display: block; position: static; padding: 0; border: 0; background: none; box-shadow: none; }
+.author__urls::before, .author__urls::after { display: none !important; }
+#theme-toggle button { padding: .5rem; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.page__content li { margin-bottom: .55em; }
+.page__content .date { white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--global-base-color); outline-offset: 3px; }
+@media (max-width: 57.8em) {
+  .author__urls-wrapper .author__urls { display: flex; flex-wrap: wrap; gap: 0 1.2em; }
+  .author__urls li { white-space: nowrap; }
+}
+/* The template's link colours are too faint to read comfortably. */
+.page__content a, .page__footer a { color: #1a6a85; }
+[data-theme=dark] .page__content a, [data-theme=dark] .page__footer a { color: #8bd3e8; }
+/* Show the page at once instead of fading it in. */
+body, #main, .sidebar, .masthead, .page, .page__footer, .author__avatar img { animation: none !important; opacity: 1 !important; }
+/* Keep the footer below the text instead of fixed over it. */
+.page__footer { position: static; }
+.page__footer-copyright { color: var(--global-text-color); }
+/* Project rows: a figure from the saved results on the left, text on the right. */
+:root { --a: #0a7fa6; --b: #d9622b; --off: #d5dadd; }
+html[data-theme=dark] { --a: #2f9fbe; --b: #dd6b35; --off: #56616a; --global-bg-color: #23282c; --global-footer-bg-color: #23282c; --global-border-color: #465057; }
+.work { display: grid; grid-template-columns: 260px 1fr; gap: 1.6rem; align-items: center; padding: 1.3rem 0; }
+.work + .work { border-top: 1px solid var(--global-border-color); }
+.work h3 { margin: 0 0 .35rem; font-size: 1.1em; }
+.work p { margin: 0; }
+.fig { display: block; width: 100%; height: auto; }
+img.fig { border-radius: 4px; }
+.fig text { font: 11px Helvetica, Arial, sans-serif; fill: var(--global-text-color); opacity: .8; }
+.fig text.num { font-weight: 700; opacity: 1; }
+.fig text.big { font-size: 34px; font-weight: 700; opacity: 1; }
+.fig .a { fill: var(--a); } .fig .b { fill: var(--b); } .fig .off { fill: var(--off); }
+.fig .dot { opacity: .65; }
+.fig .la, .fig .lb { fill: none; stroke: var(--a); stroke-width: 2; stroke-linejoin: round; }
+.fig .lb { stroke: var(--b); }
+.fig .axis { stroke: var(--global-text-color); opacity: .22; }
+.fig .mean { stroke: var(--global-text-color); stroke-width: 2.5; }
+h2[id] { scroll-margin-top: 5rem; }
+@media (max-width: 40em) {
+  .work { grid-template-columns: 1fr; gap: .9rem; }
+  .fig { max-width: 340px; }
+}
+.author__name, #site-nav .masthead__menu-item a { white-space: nowrap !important; }
+@media (max-width: 40em) { #site-nav .masthead__menu-item:not(.persist) { display: none !important; } }
